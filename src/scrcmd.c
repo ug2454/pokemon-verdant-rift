@@ -1283,7 +1283,7 @@ bool8 ScrCmd_applymovement(struct ScriptContext *ctx)
 
     if (TryGetObjectEventIdByLocalIdAndMap(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objectEventId))
     {
-        errorf("Trying to apply movement for local id %d on current map but no object found", localId);
+        // Verdant Rift: Non-linear progression can skip/hide vanilla NPCs; ignore missing movement targets safely instead of asserting.
         return FALSE;
     }
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
